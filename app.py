@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import pandas as pd
 import streamlit as st
+from pathlib import Path
 
 from src import analysis, charts
 from src.ai_insights import generate_ai_insight, is_ai_available
@@ -26,7 +27,8 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-SAMPLE_DATA_PATH = "data/sample_superstore.csv"
+BASE_DIR = Path(__file__).resolve().parent
+SAMPLE_DATA_PATH = BASE_DIR / "data" / "sample_datastore.csv"
 
 
 # ---------------------------------------------------------------------------

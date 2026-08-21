@@ -17,7 +17,7 @@ import json
 
 import streamlit as st
 
-MODEL_NAME = "llama-3.3-70b-versatile"
+MODEL_NAME = "openai/gpt-oss-20b"
 
 SYSTEM_PROMPT = (
     "You are a senior data analyst assistant embedded in an exploratory "
@@ -121,5 +121,6 @@ def generate_ai_insight(step_name: str, findings: dict) -> str:
         content = response.choices[0].message.content
         return content.strip() if content else "The AI model returned an empty response."
 
-    except Exception as exc:  # noqa: BLE001 - we deliberately want a catch-all here
-        return f"AI insight could not be generated right now ({type(exc).__name__}). Please try again later."
+    except Exception as exc:
+        return f"AI ERROR: {type(exc).__name__}: {exc}"
+    
